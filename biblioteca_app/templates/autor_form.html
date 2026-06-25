@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cadastrar Autor</title>
+</head>
+<body>
+
+    <h1>Cadastrar Autor</h1>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <p>
+            Nome:
+            <input
+                type="text"
+                name="nome"
+                required>
+        </p>
+
+        <p>
+            Nacionalidade:
+            <input
+                type="text"
+                name="nacionalidade">
+        </p>
+
+        <button type="submit">
+            Salvar
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'listar_livros' %}">
+        Voltar
+    </a>
+
+</body>
+</html>

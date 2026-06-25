@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cadastrar Livro</title>
+</head>
+<body>
+
+    <h1>Cadastrar Livro</h1>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <p>
+            Título:
+            <input
+                type="text"
+                name="titulo"
+                required>
+        </p>
+
+        <p>
+            Ano:
+            <input
+                type="number"
+                name="ano">
+        </p>
+
+        <p>
+            Autor:
+
+            <select name="autor">
+
+                {% for autor in autores %}
+
+                    <option value="{{ autor.id }}">
+                        {{ autor.nome }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </p>
+
+        <button type="submit">
+            Salvar
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'listar_livros' %}">
+        Voltar
+    </a>
+
+</body>
+</html>
